@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Artifacts &amp; Key Metrics Dashboard — Odysseus Causal Lab</title>
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <style>
+    :root { --bg:#090f1c; --card:#111a2e; --card2:#0f172a; --border:#243554; --text:#e2e8f0; --muted:#94a3b8; --teal:#14b8a6; --sky:#38bdf8; --green:#10b981; --red:#ef4444; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:Inter,-apple-system,Segoe UI,sans-serif; background:var(--bg); color:var(--text); padding:26px; line-height:1.45; }
+    .hero { background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f766e 100%); border:1px solid #334155; border-radius:16px; padding:22px 26px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .hero h1 { font-size:1.5rem; margin-bottom:5px; }
+    .hero p { color:#cbd5e1; font-size:0.9rem; }
+    .pill-group { display:flex; gap:10px; flex-wrap:wrap; }
+    .badge { background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid #10b981; padding:6px 12px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+    .section-title { font-size:1.05rem; font-weight:700; color:var(--sky); margin:22px 0 12px; text-transform:uppercase; letter-spacing:0.05em; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .kpi-label { font-size:0.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em; }
+    .kpi-val { font-size:1.5rem; font-weight:800; margin-top:6px; }
+    .kpi-sub { font-size:0.78rem; color:var(--teal); margin-top:5px; }
+    .art-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+    .art-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .art-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .art-type { font-size:0.72rem; color:var(--sky); font-weight:600; text-transform:uppercase; }
+    .status-pill { font-size:0.68rem; padding:2px 8px; border-radius:999px; font-weight:700; }
+    .status-pill.ok { background:rgba(16,185,129,0.18); color:#6ee7b7; border:1px solid #10b981; }
+    .status-pill.warn { background:rgba(245,158,11,0.18); color:#fcd34d; border:1px solid #f59e0b; }
+    .art-card h4 { font-size:1rem; margin-bottom:6px; }
+    .art-card p { font-size:0.83rem; color:var(--muted); margin-bottom:12px; }
+    .art-link { color:#38bdf8; text-decoration:none; font-size:0.84rem; font-weight:600; }
+    .art-link:hover { text-decoration:underline; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:18px; margin-top:16px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .panel h3 { font-size:0.98rem; margin-bottom:12px; color:var(--sky); }
+    table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--border); text-align:left; }
+    th { color:var(--muted); font-size:0.76rem; text-transform:uppercase; }
+    .master-img { width:100%; border-radius:10px; border:1px solid var(--border); margin-top:8px; background:#fff; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div>
+      <h1>📊 Executive Artifacts &amp; Key Metrics Dashboard</h1>
+      <p>Proyecto <strong>Causal Inference, Counterfactuals &amp; Occam's Razor</strong> • LaLonde (1986, N = 614) • Lead Architect: <strong>Guillén Concepción</strong></p>
+    </div>
+    <div class="pill-group">
+      <span class="badge">Placebo Test: PASSED (μ = $-64)</span>
+      <span class="badge">Occam BIC: Modelo Completo (10 params)</span>
+      <span class="badge">ESS: 75T / 334C</span>
+    </div>
+  </div>
+
+  <div class="section-title">1. Métricas Más Importantes del Proyecto (KPIs Ejecutivos)</div>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Error Ingenuo (Sesgo Selección)</div>
+      <div class="kpi-val" style="color:var(--red);">$-635.03</div>
+      <div class="kpi-sub">corr(treat, re75) = -0.1302</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Efecto Causal Real (AIPW ATT)</div>
+      <div class="kpi-val" style="color:var(--green);">$+1,315.05</div>
+      <div class="kpi-sub">IC 95%: [$-188, $+2,773]</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">OLS-HC3 Tratamiento (Parcial)</div>
+      <div class="kpi-val" style="color:var(--sky);">$+1,548.24</div>
+      <div class="kpi-sub">p = 0.03941 • R² Total = 14.8%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Segmento Estrella (CATE 2×2)</div>
+      <div class="kpi-val" style="color:var(--green);">$+2,748.15</div>
+      <div class="kpi-sub">Desempleado 75 + Título (n=84)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ganancia Política Focalizada</div>
+      <div class="kpi-val" style="color:var(--teal);">+$976,254</div>
+      <div class="kpi-sub">Focalizar 52.4% vs. Universal ($35,996)</div>
+    </div>
+  </div>
+
+  <div class="section-title">2. Inventario Central de Artefactos del Proyecto</div>
+  <div class="art-grid">
+    
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">Visualización Estática (160 DPI)</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Artefacto Visual Maestro (6 Paneles)</h4>
+          <p>Consolida ATE/ATT, ΔR² parcial, Love Plot SMD, CATE 2×2, Política Prescriptiva y Navaja de Occam.</p>
+          <a class="art-link" href="figures/causal_analysis_master.png" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">Jupyter Notebook Ejecutado</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Notebook EDA Senior & Fórmulas</h4>
+          <p>Preguntas objetivo RQ1–RQ6, auditoría LaLonde (1986), asimetría/IQR, Love Plot, fórmulas LaTeX y Toulmin.</p>
+          <a class="art-link" href="../notebooks/01_eda_and_causal_visualization.ipynb" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">Documento C-Level (CoNVO + Toulmin)</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Reporte Ejecutivo de Decisiones</h4>
+          <p>3 escenarios de decisión, matriz de retorno, guardrails de gobernanza y glosario técnico-ejecutivo.</p>
+          <a class="art-link" href="../EXECUTIVE_DECISION_REPORT.md" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">App HTML5 + Plotly.js</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Cockpit Interactivo & Simulador</h4>
+          <p>Simulador contrafactual individual en vivo (educ, re75, age, nodegree) + gráficos dinámicos.</p>
+          <a class="art-link" href="causal_lab_dashboard.html" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">JSON Estructurado</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Registro Métrico Auditable</h4>
+          <p>Salida determinista de OLS-HC3, IPW, AIPW-ATT, Bootstrap IC 95%, SMD, Placebo Test y BIC.</p>
+          <a class="art-link" href="causal_lab_report.json" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+
+        <div class="art-card">
+          <div class="art-top">
+            <span class="art-type">Video Ejecutivo 720p</span>
+            <span class="status-pill ok">LISTO</span>
+          </div>
+          <h4>Video Showcase HD (MP4)</h4>
+          <p>Recorrido animado de resultados clave, CATE 2×2, política prescriptiva y arquitectura.</p>
+          <a class="art-link" href="causal_lab_showcase.mp4" target="_blank">Abrir artefacto →</a>
+        </div>
+        
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>📈 Cascada de Evidencia Causal (De Correlación Ingenua a Segmento Óptimo)</h3>
+      <div id="cascade-chart" style="height:300px;"></div>
+    </div>
+    <div class="panel">
+      <h3>🎯 Matriz de Decisión por Condiciones Combinadas (2×2 CATE)</h3>
+      <table>
+        <thead>
+          <tr><th>Segmento</th><th>N</th><th>CATE (USD)</th><th>IC 95% Bootstrap</th><th>Acción</th></tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><strong>Desempleado 1975 + Con Título</strong></td>
+          <td>84</td>
+          <td style="color:#10b981; font-weight:700;">$+2,748.15</td>
+          <td>[$+1,930.61, $+3,633.58]</td>
+          <td>✅ Priorizar</td>
+        </tr>
+        
+
+        <tr>
+          <td><strong>Desempleado 1975 + Sin Título</strong></td>
+          <td>161</td>
+          <td style="color:#10b981; font-weight:700;">$+576.11</td>
+          <td>[$+104.37, $+1,007.48]</td>
+          <td>✅ Priorizar</td>
+        </tr>
+        
+
+        <tr>
+          <td><strong>Ocupado 1975 + Con Título</strong></td>
+          <td>143</td>
+          <td style="color:#f59e0b; font-weight:700;">$-303.62</td>
+          <td>[$-1,172.48, $+491.86]</td>
+          <td>⛔ No focalizar</td>
+        </tr>
+        
+
+        <tr>
+          <td><strong>Ocupado 1975 + Sin Título</strong></td>
+          <td>226</td>
+          <td style="color:#f59e0b; font-weight:700;">$-1,080.46</td>
+          <td>[$-1,676.87, $-521.26]</td>
+          <td>⛔ No focalizar</td>
+        </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-title">3. Artefacto Visual Maestro Embebido (6 Paneles)</div>
+  <div class="panel">
+    <h3>🖼️ causal_analysis_master.png</h3>
+    <img class="master-img" src="figures/causal_analysis_master.png" alt="Artefacto Visual Maestro de Inferencia Causal" />
+  </div>
+
+  <script>
+    Plotly.newPlot('cascade-chart', [{
+      type: 'bar',
+      x: ['Diferencia Ingenua', 'IPW ATE', 'AIPW ATT (Tratados)', 'OLS-HC3 Partial', 'Desemp.75 + Título'],
+      y: [-635.03, 414.47, 1315.05, 1548.24, 2748.15],
+      marker: { color: ['#ef4444', '#3b82f6', '#10b981', '#0ea5e9', '#14b8a6'] }
+    }], {
+      margin: { t: 15, b: 55, l: 60, r: 15 },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      xaxis: { color: '#e2e8f0' },
+      yaxis: { title: 'Efecto Estimado en re78 ($ USD)', color: '#e2e8f0', gridcolor: '#1e293b' }
+    }, { displayModeBar: false });
+  </script>
+</body>
+</html>

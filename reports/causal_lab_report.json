@@ -1,0 +1,316 @@
+{
+  "dataset": {
+    "name": "LaLonde (1986) NSW Job Training Dataset",
+    "n_rows": 614,
+    "treated_n": 185,
+    "control_n": 429
+  },
+  "pillar_1_partial_causality": {
+    "ols_hc3": {
+      "n_obs": 614,
+      "n_params": 10,
+      "r2": 0.1478,
+      "adj_r2": 0.1351,
+      "aic": 12615.5,
+      "bic": 12659.7,
+      "coefficients": [
+        {
+          "term": "intercept",
+          "estimate": 66.51,
+          "se_hc3": 2570.3,
+          "t_stat": 0.03,
+          "p_value": 0.9794
+        },
+        {
+          "term": "treat",
+          "estimate": 1548.24,
+          "se_hc3": 749.99,
+          "t_stat": 2.06,
+          "p_value": 0.03941
+        },
+        {
+          "term": "age",
+          "estimate": 12.98,
+          "se_hc3": 32.17,
+          "t_stat": 0.4,
+          "p_value": 0.6868
+        },
+        {
+          "term": "educ",
+          "estimate": 403.94,
+          "se_hc3": 163.15,
+          "t_stat": 2.48,
+          "p_value": 0.01356
+        },
+        {
+          "term": "married",
+          "estimate": 406.62,
+          "se_hc3": 666.18,
+          "t_stat": 0.61,
+          "p_value": 0.5418
+        },
+        {
+          "term": "nodegree",
+          "estimate": 259.82,
+          "se_hc3": 901.94,
+          "t_stat": 0.29,
+          "p_value": 0.7734
+        },
+        {
+          "term": "re74",
+          "estimate": 0.3,
+          "se_hc3": 0.07,
+          "t_stat": 4.05,
+          "p_value": 5.737e-05
+        },
+        {
+          "term": "re75",
+          "estimate": 0.23,
+          "se_hc3": 0.12,
+          "t_stat": 1.86,
+          "p_value": 0.06284
+        },
+        {
+          "term": "is_black",
+          "estimate": -1240.64,
+          "se_hc3": 704.73,
+          "t_stat": -1.76,
+          "p_value": 0.07884
+        },
+        {
+          "term": "is_hispan",
+          "estimate": 498.9,
+          "se_hc3": 969.28,
+          "t_stat": 0.51,
+          "p_value": 0.6069
+        }
+      ]
+    },
+    "unique_r2_contributions": [
+      {
+        "cause": "re74",
+        "unique_r2_contribution": 0.0365
+      },
+      {
+        "cause": "educ",
+        "unique_r2_contribution": 0.0092
+      },
+      {
+        "cause": "re75",
+        "unique_r2_contribution": 0.0069
+      },
+      {
+        "cause": "treat",
+        "unique_r2_contribution": 0.0056
+      },
+      {
+        "cause": "is_black",
+        "unique_r2_contribution": 0.0037
+      },
+      {
+        "cause": "married",
+        "unique_r2_contribution": 0.0005
+      },
+      {
+        "cause": "is_hispan",
+        "unique_r2_contribution": 0.0004
+      },
+      {
+        "cause": "age",
+        "unique_r2_contribution": 0.0003
+      },
+      {
+        "cause": "nodegree",
+        "unique_r2_contribution": 0.0002
+      }
+    ],
+    "insight": "Ninguna variable aislada explica todo re78 (R2 total = 14.8%); coexisten múltiples causas parciales."
+  },
+  "pillar_2_counterfactuals": {
+    "naive_difference_usd": -635.03,
+    "naive_treated_mean_usd": 6349.14,
+    "naive_control_mean_usd": 6984.17,
+    "ipw_ate_usd": 414.47,
+    "doubly_robust_ate_usd": 45.43,
+    "doubly_robust_se_usd": 574.93,
+    "doubly_robust_ci95_usd": [
+      -1081.43,
+      1172.29
+    ],
+    "doubly_robust_att_treated_usd": 1315.05,
+    "doubly_robust_att_ci95_usd": [
+      -187.56,
+      2772.89
+    ],
+    "effective_sample_size": {
+      "ess_treated": 75.2,
+      "ess_control": 333.5,
+      "propensity_clipped_pct": 24.27
+    },
+    "covariate_balance_smd": [
+      {
+        "covariate": "is_black",
+        "smd_raw": 1.6677,
+        "abs_smd_raw": 1.6677,
+        "smd_ipw": 0.1688,
+        "abs_smd_ipw": 0.1688
+      },
+      {
+        "covariate": "married",
+        "smd_raw": -0.7195,
+        "abs_smd_raw": 0.7195,
+        "smd_ipw": -0.2758,
+        "abs_smd_ipw": 0.2758
+      },
+      {
+        "covariate": "re74",
+        "smd_raw": -0.5958,
+        "abs_smd_raw": 0.5958,
+        "smd_ipw": -0.3133,
+        "abs_smd_ipw": 0.3133
+      },
+      {
+        "covariate": "re75",
+        "smd_raw": -0.287,
+        "abs_smd_raw": 0.287,
+        "smd_ipw": -0.1502,
+        "abs_smd_ipw": 0.1502
+      },
+      {
+        "covariate": "is_hispan",
+        "smd_raw": -0.2769,
+        "abs_smd_raw": 0.2769,
+        "smd_ipw": 0.0401,
+        "abs_smd_ipw": 0.0401
+      },
+      {
+        "covariate": "age",
+        "smd_raw": -0.2419,
+        "abs_smd_raw": 0.2419,
+        "smd_ipw": -0.1815,
+        "abs_smd_ipw": 0.1815
+      },
+      {
+        "covariate": "nodegree",
+        "smd_raw": 0.235,
+        "abs_smd_raw": 0.235,
+        "smd_ipw": -0.058,
+        "abs_smd_ipw": 0.058
+      },
+      {
+        "covariate": "educ",
+        "smd_raw": 0.0448,
+        "abs_smd_raw": 0.0448,
+        "smd_ipw": 0.1002,
+        "abs_smd_ipw": 0.1002
+      }
+    ],
+    "heterogeneous_conditions_cate": {
+      "unemployed_1975_cate_usd": 1320.81,
+      "unemployed_1975_ci95_usd": [
+        892.63,
+        1770.18
+      ],
+      "employed_1975_cate_usd": -779.41,
+      "employed_1975_ci95_usd": [
+        -1237.25,
+        -339.2
+      ],
+      "no_degree_cate_usd": -391.29,
+      "no_degree_ci95_usd": [
+        -770.4,
+        11.7
+      ],
+      "with_degree_cate_usd": 825.67,
+      "with_degree_ci95_usd": [
+        158.77,
+        1454.4
+      ]
+    },
+    "combined_conditions_2x2_cate": {
+      "unemployed_with_degree": {
+        "n": 84,
+        "cate_usd": 2748.15,
+        "ci95_usd": [
+          1930.61,
+          3633.58
+        ]
+      },
+      "unemployed_no_degree": {
+        "n": 161,
+        "cate_usd": 576.11,
+        "ci95_usd": [
+          104.37,
+          1007.48
+        ]
+      },
+      "employed_with_degree": {
+        "n": 143,
+        "cate_usd": -303.62,
+        "ci95_usd": [
+          -1172.48,
+          491.86
+        ]
+      },
+      "employed_no_degree": {
+        "n": 226,
+        "cate_usd": -1080.46,
+        "ci95_usd": [
+          -1676.87,
+          -521.26
+        ]
+      }
+    },
+    "prescriptive_policy_uplift": {
+      "universal_avg_uplift_usd": 58.63,
+      "universal_total_value_usd": 35995.95,
+      "targeted_share_pct": 52.4,
+      "targeted_avg_uplift_usd": 3143.63,
+      "targeted_total_value_usd": 1012249.6,
+      "net_targeting_gain_usd": 976253.65
+    }
+  },
+  "pillar_3_correlation_vs_causation_and_occam": {
+    "spurious_corr_treat_re78": -0.039,
+    "confounder_corr_treat_re75": -0.1302,
+    "placebo_refutation_test": {
+      "n_permutations": 30,
+      "placebo_ipw_mean_usd": -64.12,
+      "placebo_ipw_sd_usd": 528.45,
+      "passed": true
+    },
+    "bidirectional_test": {
+      "forward_temporal_re75_to_re78": {
+        "pearson_r": 0.2577,
+        "p_value": 9.095e-11,
+        "temporally_plausible": true
+      },
+      "reverse_temporal_re78_to_re75": {
+        "pearson_r": 0.2577,
+        "temporally_plausible": false,
+        "reason": "El ingreso futuro (1978) no puede causar el ingreso pasado (1975); la correlación es simétrica pero la causalidad es asimétrica en el tiempo."
+      }
+    },
+    "occam_razor_model_selection": {
+      "simple_model": {
+        "params": 5,
+        "r2": 0.0994,
+        "aic": 12639.36,
+        "bic": 12661.46
+      },
+      "full_model": {
+        "params": 10,
+        "r2": 0.1478,
+        "aic": 12615.5,
+        "bic": 12659.7
+      },
+      "overparameterized_model": {
+        "params": 15,
+        "r2": 0.1628,
+        "aic": 12614.55,
+        "bic": 12680.85
+      },
+      "bic_winner": "Modelo Completo (10 params)"
+    }
+  }
+}
